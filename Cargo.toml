@@ -1,0 +1,19 @@
+[package]
+name = "fast_barcode"
+version = "0.1.0"
+edition = "2021"
+description = "Drop-in, Rust-accelerated 1D barcode generator for Python via PyO3"
+license = "Apache-2.0"
+repository = "https://github.com/rudy-07/fast-barcode"
+readme = "README.md"
+keywords = ["barcode", "ean13", "code128", "python", "pyo3", "rust"]
+categories = ["encoding", "multimedia::images"]
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py39"] }
+miniz_oxide = "0.8"
+rayon = "1.10"

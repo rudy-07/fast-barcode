@@ -1,0 +1,36 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "fast-barcode-py"
+version = "0.1.0"
+description = "Drop-in, Rust-accelerated 1D barcode generator for Python"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+keywords = ["barcode", "ean13", "code128", "rust", "pyo3", "performance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Homepage = "https://github.com/rudy-07/fast-barcode"
+Repository = "https://github.com/rudy-07/fast-barcode"
+Issues = "https://github.com/rudy-07/fast-barcode/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "fast_barcode._native"
+features = ["pyo3/extension-module"]
